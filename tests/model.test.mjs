@@ -12,3 +12,17 @@ test('sort and yearly aggregate do not mutate captured records',()=>{const data=
 test('CSV retains absent fields and source energy units',()=>{const output=csv([b]);assert.match(output,/impact-e/);assert.match(output,/"2021-05-01 12:00:00","","","","","","2","2"/);});
 test('config can grow beyond starter presets without model changes',()=>{const cfg=JSON.parse(readFileSync(new URL('../web/config.json',import.meta.url)));cfg.presets.push({label:'Southern sky 0.5 kt+',minEnergy:.5,region:'south'});assert.equal(cfg.presets.length,5);assert.equal(filterRecords([{...c,'lat-dir':'S'}],cfg.presets.at(-1)).length,1);});
 test('a malformed capture cannot replace the current viewer state',()=>{assert.throws(()=>validateCapture({schema:'coolcode.fireball.capture.v1',capturedAt:'now',records:[a]}));});
+
+test('surface distances cross the date line and ignore rows without coordinates', async () => {
+  const {surfaceKm, distances} = await import('../web/model.mjs');
+  const centre = {lat:0,lon:179};
+  assert.ok(Math.abs(surfaceKm(centre,{lat:0,lon:-179}) - 222.39) < 0.01);
+  assert.equal(surfaceKm(centre,centre),0);
+  assert.ok(Number.isFinite(surfaceKm(centre,{lat:0,lon:-1})));
+  const located = distances([a,b],centre);
+  assert.equal(located.size,1);
+  assert.equal(located.has(b.date),false);
+  const exported = csv([a],{...centre,radius:20040},located);
+  assert.match(exported,/centre_lat_deg,centre_lon_deg,radius_km,surface_distance_km/);
+  assert.ok(exported.endsWith(',"0","179","20040","'+Math.round(located.get(a.date))+'"'));
+});

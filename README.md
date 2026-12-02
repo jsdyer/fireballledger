@@ -3,7 +3,7 @@
 Explore the NASA/JPL CNEOS catalogue of reported fireballs, with a world map, date and energy filters, yearly counts, original source values, exports and retained catalogue comparisons. The public page works from saved data. It makes no browser requests to the JPL API and needs no API key.
 
 <!-- coolcode:guide -->
-Start with **At least 1 kt**, then select a map point or an event time in the table to inspect its source values. Change the dates or energy threshold freely; the presets are optional. Events without reported coordinates remain in the ledger but are omitted from the map. **Save capture JSON** keeps the entire selected capture and its changes; **Export filtered CSV** saves only the current results. The capture date is when the catalogue was retrieved, not when the fireball occurred. The first capture is a baseline; later weekly captures show revisions to same-time records and records newly appearing or no longer present. A changed event time can appear as both an addition and an absence because the source provides no immutable event identifier.
+Use **Find fireballs near a place** to rank recorded positions within a radius of your city or coordinates. Start with **At least 1 kt**, then select a map point or an event time in the table to inspect its source values. Change the dates or energy threshold freely; the presets are optional. Events without reported coordinates remain in the ledger but are omitted from the map. **Save capture JSON** keeps the entire selected capture and its changes; **Export filtered CSV** saves only the current results. The capture date is when the catalogue was retrieved, not when the fireball occurred. The first capture is a baseline; later weekly captures show revisions to same-time records and records newly appearing or no longer present. A changed event time can appear as both an addition and an absence because the source provides no immutable event identifier.
 <!-- /coolcode:guide -->
 
 ## What is here
@@ -14,6 +14,12 @@ Start with **At least 1 kt**, then select a map point or an event time in the ta
 - Yearly counts, detailed source fields, pagination, JSON and CSV exports.
 - Weekly collection with API-version, shape, numerical, count and shrinkage checks. Failures do not replace the last successful deployment.
 - A capture selector and changes stored with each capture. Up to 52 captures retained by default, independently of UI filters. Git history may preserve earlier committed files but is not an archival guarantee.
+
+## Nearby records
+
+The [13-capital comparison](https://coolcode.ca/fireballledger/canadian-fireball-distances/) is generated at build time from the newest retained capture. Choose a city or enter latitude, longitude and a radius to apply the same calculation to any capture. Existing date and energy filters still apply. The CSV includes the centre, search radius and rounded surface distance when a radius is active. Capture JSON retains the original records.
+
+Distances use the haversine great-circle calculation with mean Earth radius 6,371.0088 km. They measure horizontal separation from the reported peak-brightness position. Missing positions stay unranked. Preset links accept `?near=halifax&km=500`; `?day=2024-07-25` selects a single UTC day. Custom coordinates stay in the browser. Named centres use the Nightfinder gazetteer and [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Meaning and limits
 

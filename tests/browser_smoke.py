@@ -4,6 +4,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import shutil
 import json
+import os
+import csv
 import tempfile
 import threading
 from playwright.sync_api import sync_playwright
@@ -25,7 +27,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
@@ -53,6 +55,34 @@ def main():
                 assert page.locator("#count").inner_text() == "0"
                 assert page.locator("#empty").is_visible()
                 assert page.locator("img").count() == 0
+                page.get_by_role("button",name="Reset filters",exact=True).click()
+                page.get_by_role("link",name="Compare Canada’s 13 provincial and territorial capitals").click()
+                assert page.locator("tbody tr").count() == 13
+                city = page.get_by_role("row").filter(has_text="Whitehorse, YT")
+                first_date = city.locator("td").nth(1).inner_text()
+                first_distance = city.locator("td").first.inner_text()
+                city.locator("a").first.click()
+                page.wait_for_function("document.querySelector('#count').textContent !== '—'")
+                assert page.locator("#rows tr").first.locator("td").first.inner_text() == first_date
+                assert page.locator("#rows tr").first.locator("td").last.inner_text() == first_distance
+                assert page.locator("#sort").input_value() == "distance"
+                with page.expect_download() as download: page.locator("#csv").click()
+                with Path(download.value.path()).open(newline="") as stream:
+                    exported = list(csv.DictReader(stream))
+                assert exported and exported[0]["surface_distance_km"] + " km" == first_distance
+                page.locator("#centre-lat").fill("0")
+                page.locator("#centre-lon").fill("179")
+                assert page.locator("#centre").input_value() == "custom"
+                page.locator("#radius").fill("20040")
+                page.get_by_role("button",name="Apply radius").click()
+                assert int(page.locator("#count").inner_text().replace(",","")) == index['captures'][0]['located']
+                page.get_by_role("button",name="Clear radius").click()
+                assert int(page.locator("#count").inner_text().replace(",","")) == len(data['records'])
+                assert page.locator("#distance-heading").is_hidden()
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/?day=2024-07-25#explore")
+                page.wait_for_function("document.querySelector('#count').textContent !== '—'")
+                assert page.locator("#from").input_value() == page.locator("#to").input_value() == '2024-07-25'
+                assert int(page.locator("#count").inner_text().replace(",","")) == sum(r['date'].startswith('2024-07-25') for r in data['records'])
                 page.get_by_role("button",name="Reset filters",exact=True).click()
                 page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
                 page.set_viewport_size({"width": 390, "height": 844})

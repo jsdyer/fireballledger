@@ -1,7 +1,7 @@
 {
   "id": "fireballledger",
   "title": "Fireball Ledger",
-  "description": "Explore reported fireballs, compare their energies and retain changes to the published catalogue.",
+  "description": "Find recorded fireballs near a Canadian city or your coordinates, compare source energies and inspect changes between NASA/JPL catalogue captures.",
   "category": "field-kit",
   "tags": [
     "astronomy",
@@ -19,5 +19,11 @@
     "mode": "snapshot",
     "detail": "Weekly captures of the NASA/JPL CNEOS catalogue preserve reported fireball locations, energies and subsequent catalogue changes.",
     "cadence": "Weekly"
-  }
+  },
+  "use_cases": [
+    {
+      "title": "Nearest reported fireballs to 13 Canadian capitals",
+      "path": "canadian-fireball-distances/"
+    }
+  ]
 }
