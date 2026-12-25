@@ -3,8 +3,17 @@
 Explore the NASA/JPL CNEOS catalogue of reported fireballs, with a world map, date and energy filters, yearly counts, original source values, exports and retained catalogue comparisons. The public page works from saved data. It makes no browser requests to the JPL API and needs no API key.
 
 <!-- coolcode:guide -->
+Compare two fireballs at 38 km. One flashed above Manitoba and one above southern Africa. Their estimated impact energies differ by about 30 times. Switch to **Energy in light** to see why the ratio changes. Choose another height and follow either event to its original fields.
 Use **Find fireballs near a place** to rank recorded positions within a radius of your city or coordinates. Start with **At least 1 kt**, then select a map point or an event time in the table to inspect its source values. Change the dates or energy threshold freely; the presets are optional. Events without reported coordinates remain in the ledger but are omitted from the map. **Save capture JSON** keeps the entire selected capture and its changes; **Export filtered CSV** saves only the current results. The capture date is when the catalogue was retrieved, not when the fireball occurred. The first capture is a baseline; later weekly captures show revisions to same-time records and records newly appearing or no longer present. A changed event time can appear as both an addition and an absence because the source provides no immutable event identifier.
 <!-- /coolcode:guide -->
+
+## Match the height of peak brightness
+
+[Open the two flashes](https://coolcode.ca/fireballledger/?flash=20260911011211&match=20091121205329&measure=impact#height). In the December 21, 2026 CNEOS capture, the peak at 54.4° N, 100.1° W on September 11, 2026 had an estimated impact energy of 0.67 kt. The peak at 22.0° S, 29.2° E on November 21, 2009 had 20 kt. The ratio is about 29.9. The reported optical energies of 24.6 and 1,120 in units of 10¹⁰ J give a different ratio of about 45.5. CNEOS uses an empirical, nonlinear relation to estimate impact energy.
+
+The view compares events sharing a positive reported altitude in km above the reference geoid. Both events must have coordinates, positive values in both energy fields and unambiguous UTC timestamps. We compare the numeric source values exactly. The recorded precision does not imply equal physical heights. Markers show peak height, with schematic tails and horizontal spacing. Bars share a linear scale for the selected pair and measure. On a change of height the starting pair shows the extremes in that measure.
+
+The selectors work independently of the map. **Find in the ledger** replaces the map filters with the chosen timestamp and opens the original fields. Shared links carry two UTC timestamps and a measure only. They use the newest capture available on load. A pair missing from a different capture falls back to the illustrated example, then to another valid pair. The labelled examples in `web/match.mjs` require the matching coordinates. Edit initial timestamps in `web/heights.mjs`. [Official CNEOS fields and scope](https://cneos.jpl.nasa.gov/fireballs/).
 
 ## What is here
 

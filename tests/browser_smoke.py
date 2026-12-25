@@ -88,6 +88,27 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                for w in (320,1280):
+                    page.set_viewport_size({"width":w,"height":920})
+                    page.goto("about:blank")
+                    page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/?flash=20260911011211&match=20091121205329&measure=impact#height")
+                    page.wait_for_selector("#sky-answer")
+                    assert "29.9 times" in page.inner_text("#sky-answer")
+                    assert "Manitoba" in page.inner_text("#sky-pair")
+                    page.locator("#light-mode").press("Enter")
+                    assert "45.5 times" in page.inner_text("#sky-answer")
+                    assert "measure=light" in page.get_attribute("#sky-link","href")
+                    page.select_option("#sky-a","20091121205329")
+                    assert page.input_value("#sky-b")=="20260911011211"
+                    page.select_option("#sky-height","28.2")
+                    assert page.inner_text("#sky-tick")=="28.2 km"
+                    assert page.input_value("#sky-a")!=page.input_value("#sky-b")
+                    page.click("#sky-reset")
+                    page.locator("#sky-pair button").first.click()
+                    assert page.inner_text("#count")=="1"
+                    assert "2026-09-11 01:12:11" in page.inner_text("#event-title")
+                    assert "0.67" in page.inner_text("#event-raw")
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, real catalogue, missing locations, event inspection, CSV, safe filters and mobile layout")
