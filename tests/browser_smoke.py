@@ -109,6 +109,42 @@ def main():
                     assert "2026-09-11 01:12:11" in page.inner_text("#event-title")
                     assert "0.67" in page.inner_text("#event-raw")
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                for w,h in ((320,568),(390,844),(1280,900)):
+                    page.set_viewport_size({"width":w,"height":h})
+                    page.goto("about:blank")
+                    base = f"http://127.0.0.1:{server.server_port}/example-tool/"
+                    page.goto(base+"#shutter=2026-01-30&view=play")
+                    page.wait_for_selector("#shutter-picks button")
+                    assert page.locator("#shutter-picks button").all_text_contents()==["12 m","119 m","1,185 m"]
+                    def fits(selector):
+                        box = page.locator(selector).bounding_box()
+                        assert 0<=box["y"] and box["y"]+box["height"]<=h-44, box
+                        assert page.evaluate("scrollY===0 && document.documentElement.scrollWidth<=innerWidth")
+                    fits("#shutter-picks")
+                    page.locator("#shutter-picks button").first.press("Enter")
+                    assert "You picked 12 m" in page.inner_text("#shutter-caption")
+                    fits("#shutter-control")
+                    page.click("#shutter-again")
+                    page.locator("#shutter-picks button").last.click()
+                    assert page.url==base+"#shutter=2026-01-30&view=answer"
+                    assert page.inner_text("#shutter-result")=="1,185 m in 1/60 s"
+                    assert "Correct!" in page.inner_text("#shutter-caption")
+                    fits("#shutter-control")
+                    page.locator("#shutter-dial").press("Home")
+                    assert page.inner_text("#shutter-result")=="36 m in 1/2000 s"
+                    page.locator("#shutter-dial").press("End")
+                    assert page.url.endswith("&speed=30")
+                    page.reload()
+                    page.wait_for_selector("#shutter-control")
+                    assert page.inner_text("#shutter-result")=="2,370 m in 1/30 s"
+                    page.click("#shutter-inspect")
+                    assert page.inner_text("#count")=="1"
+                    assert "2026-01-30 10:25:37" in page.inner_text("#event-title")
+                    assert "71.1" in page.inner_text("#event-raw")
+                    page.click("#shutter-next")
+                    assert page.locator("#shutter-picks button").count()==3
+                    assert page.input_value("#shutter-select")!="2026-01-30 10:25:37"
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, real catalogue, missing locations, event inspection, CSV, safe filters and mobile layout")

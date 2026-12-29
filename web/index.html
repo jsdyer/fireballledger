@@ -1,8 +1,85 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>Fireball Sightings and Energy Comparison · CoolCode</title><link rel="canonical" href="https://coolcode.ca/{{TOOL_ID}}/"><link rel="icon" href="./comet.svg"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./match.css">{{VISIT_COUNTER}}<script type="module" src="./app.mjs"></script><meta name="application-name" content="{{TITLE}}">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>Fireball Sightings and Energy Comparison · CoolCode</title><link rel="canonical" href="https://coolcode.ca/{{TOOL_ID}}/"><link rel="icon" href="./comet.svg"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./match.css"><link rel="stylesheet" href="./shutter.css"><script id="shutter-data" type="application/json">{"capturedAt":"","rows":[]}</script>{{VISIT_COUNTER}}<script type="module" src="./app.mjs"></script><meta name="application-name" content="{{TITLE}}">
 </head>
-<body><a class="skip" href="#explore">Skip to explorer</a><header class="top"><a href="https://coolcode.ca/">CoolCode<span> / FIELD OBSERVATIONS</span></a><nav><a href="#method">Sources & method</a><a href="{{SOURCE_URL}}">Source code</a></nav></header>
-<main><section class="hero"><div><p class="eyebrow">CNEOS / REPORTED FIREBALL EVENTS</p><h1>How high was<br><em>that fireball?</em></h1><p class="intro">Compare flashes in the sky, then find the closest reported fireball to a place you know. <a href="#nearby">Search near a city ↓</a></p></div><div class="hero-art" aria-hidden="true"><div class="orbit one"></div><div class="orbit two"></div><div class="meteor"></div><div class="art-label">FIREBALL<br><strong>LEDGER</strong></div></div></section>
+<body><a class="skip" href="#explore">Skip to explorer</a>
+<main>
+  <section id="shutter" aria-labelledby="shutter-title">
+    <div class="shutter-info">
+      <div class="shutter-row">
+        <p>Fireball <time id="shutter-date"></time></p>
+        <a href="#nearby">Near you ↓</a>
+      </div>
+      <h1 id="shutter-title" tabindex="-1"><span id="shutter-result" aria-live="polite" aria-atomic="true">Catch a fireball</span></h1>
+      <p id="shutter-caption" role="status">Loading the saved fireball reports…</p>
+    </div>
+    <div class="shutter-finder" aria-hidden="true">
+      <svg viewBox="0 0 600 340" focusable="false">
+        <defs>
+          <linearGradient id="flight">
+            <stop stop-color="#f163a9" stop-opacity=".14"/>
+            <stop offset=".55" stop-color="#ff636e"/>
+            <stop offset=".83" stop-color="#ffbf63"/>
+            <stop offset="1" stop-color="#fff9cb"/>
+          </linearGradient>
+          <radialGradient id="flash">
+            <stop stop-color="white"/>
+            <stop offset=".13" stop-color="#fff8ba"/>
+            <stop offset=".24" stop-color="#ffba45" stop-opacity=".87"/>
+            <stop offset=".55" stop-color="#ff6343" stop-opacity=".36"/>
+            <stop offset="1" stop-color="#ff5951" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <path stroke="#fffaed" stroke-width="3" fill="none" d="M21 47V21H47M553 21H579V47M21 293V319H47M553 319H579V293"/>
+        <g transform="translate(59 49) rotate(15)">
+          <g id="shutter-tail">
+            <path fill="url(#flight)" opacity=".4" d="M0 0L496 -16 496 16Z"/>
+            <path fill="url(#flight)" d="M0 0L496 -7 496 8Z"/>
+            <path fill="#fff6cf" d="M90 0L496 -3 496 3Z"/>
+            <path stroke="url(#flight)" stroke-linecap="round" stroke-width="2.5" d="M100 -7L468 -14M0 8L470 13M90 15L375 21M230 -23L391 -21"/>
+            <path stroke="#ffe7a9" stroke-linecap="round" stroke-width="3" d="M408 20h20m-70 -36h27m54 -12h8M316 26h7"/>
+          </g>
+          <g id="shutter-head" transform="translate(496 0)">
+            <circle r="68" fill="url(#flash)"/>
+            <path fill="#fffde0" d="M0 -42L3 -3 24 0 3 3 0 42 -3 3 -46 0 -3 -3Z"/>
+            <circle r="11" fill="#fffce9"/>
+          </g>
+        </g>
+      </svg>
+      <span id="shutter-time">1/60 s</span>
+    </div>
+    <div class="shutter-actions">
+      <div id="shutter-picks" role="group" aria-label="Pick the distance travelled" hidden></div>
+      <div id="shutter-control" hidden>
+        <div><label for="shutter-dial">Shutter speed</label><span id="shutter-setting"></span></div>
+        <input id="shutter-dial" type="range" min="0" step="1">
+        <div class="shutter-limits"><span>1/2000 s</span><span>1/30 s</span></div>
+      </div>
+      <p id="shutter-note" hidden>Travel at a steady speed. The streak in a photo depends on your viewpoint.</p>
+      <div class="shutter-buttons" hidden>
+        <button type="button" id="shutter-next">Next fireball →</button>
+        <button type="button" id="shutter-again">Try again</button>
+        <button type="button" id="shutter-copy">Copy link</button>
+      </div>
+      <p id="shutter-message" role="status"></p>
+    </div>
+    <div class="shutter-foot">
+      <button type="button" id="shutter-inspect" disabled>See report ↓</button>
+      <details>
+        <summary>More fireballs &amp; math</summary>
+        <label for="shutter-select" id="shutter-label">Choose an event</label>
+        <select id="shutter-select"></select>
+        <p id="shutter-math"></p>
+        <p>We combine all three reported entry velocity components and round the speed to 0.1 km/s. If the saved report includes a separate speed, it must match. Each report needs a unique event time.</p>
+        <p>The illustration shows how a longer exposure gives the fireball more time to travel at the same speed. It assumes the object maintains that speed. The landscape, direction and brightness are illustrative. A real photo also depends on distance, camera angle and lens.</p>
+        <p id="shutter-source"></p>
+        <a href="https://cneos.jpl.nasa.gov/fireballs/">NASA/JPL CNEOS data and units</a>
+      </details>
+    </div>
+  </section>
+  <h1 id="ledger-title" hidden>Fireball Ledger</h1>
+  <nav id="ledger-jumps" aria-label="Fireball Ledger">
+    <a href="#height">Compare heights</a><a href="#explore">Map &amp; filters</a><a href="#method">Sources</a>
+  </nav>
 <section class="capture-bar" aria-label="Capture details"><div><label for="capture">Dated capture</label><select id="capture" disabled><option>Loading captures…</option></select></div><p id="coverage">Reading the retained catalogue.</p><a href="https://cneos.jpl.nasa.gov/fireballs/">Official CNEOS catalogue</a></section>
 <p id="status" role="status" aria-live="polite">Loading the published data…</p>
 <section id="height" aria-labelledby="height-heading" hidden>
@@ -49,4 +126,4 @@
 <section class="changes"><div class="section-head"><div><p class="eyebrow">THE CATALOGUE CAN CHANGE</p><h2>What did the source revise?</h2></div><span id="comparison-date"></span></div><p id="changes-summary"></p><div id="changes-list"></div><p class="note">CNEOS supplies no immutable event ID. Matches use the reported event time. A corrected time can appear as an added and an absent record; those labels do not prove a newly occurring or deleted event. Comparisons are made only between captures with identical collection settings.</p></section></section>
 <section class="method" id="method"><h2>Keep the light in context.</h2><div class="method-grid"><article><h3>A report, not a census</h3><p>These are observations released to CNEOS from U.S. Government sensors. Not every fireball is reported, updates are not real time, and CNEOS does not independently verify or reanalyse each event. A blank field means the value was not supplied.</p><a href="https://cneos.jpl.nasa.gov/fireballs/">CNEOS data and operational context</a></article><article><h3>Dates & revisions</h3><p>Event times describe peak brightness in UTC. The capture date says when this tool retrieved the catalogue. Weekly captures retain published values and comparisons, with the newest 52 captures kept by default. The first capture is a baseline; it cannot reveal older edits.</p><a href="https://ssd-api.jpl.nasa.gov/doc/fireball.html">Field definitions and units</a></article><article><h3>Your browser, your filters</h3><p>Filtering and exports run locally. This page reads saved data from CoolCode and does not query the JPL API. A scheduled GitHub job makes one cached, identified request. No account or API key is required. The basemap is public-domain Natural Earth data.</p><a href="https://ssd-api.jpl.nasa.gov/doc/">JPL API fair-use policy</a> · <a href="https://www.naturalearthdata.com/about/terms-of-use/">Map attribution</a></article></div></section>
 <nav class="related" aria-label="Related tools"><span>Keep exploring</span><a href="https://coolcode.ca/launchledger/">Launch Ledger</a><a href="https://coolcode.ca/orbitalcensus/">Orbital Census</a><a href="https://coolcode.ca/platesolvelab/">Plate Solve Lab</a></nav>
-</main><footer><a href="https://coolcode.ca/">CoolCode.ca</a><span>Independent tool · Data: NASA/JPL CNEOS · No NASA endorsement</span>{{ISSUE_LINK}}</footer></body></html>
+</main><footer><a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}">Source code</a><span>Independent tool · Data: NASA/JPL CNEOS · No NASA endorsement</span>{{ISSUE_LINK}}</footer></body></html>

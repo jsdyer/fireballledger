@@ -1,6 +1,7 @@
 /** Build a crawlable reference from the same capture, centres and distance function as the explorer. */
 import {readFileSync, mkdirSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {shots} from '../web/exposure.mjs';
 import {centres} from '../web/centres.mjs';
 import {distances, coordinates, validateCapture} from '../web/model.mjs';
 
@@ -9,6 +10,14 @@ const read = file => JSON.parse(readFileSync(join(folder, file), 'utf8'));
 const entry = read('data/index.json').captures[0];
 if (!/^captures\/\d{8}T\d{6}Z\.json$/.test(entry.file)) throw new Error('Invalid capture path');
 const capture = validateCapture(read('data/' + entry.file));
+// Keep the opening interactive independent of loading the full catalogue.
+const index = join(folder, 'index.html');
+const stub = '{"capturedAt":"","rows":[]}';
+const page = readFileSync(index,'utf8');
+if (!page.includes(stub)) throw new Error('Missing shutter data slot');
+const compact = {capturedAt:capture.capturedAt, rows:shots(capture.records).map(({date,kmps}) => [date,kmps])};
+writeFileSync(index,page.replace(stub, () => JSON.stringify(compact).replaceAll('<','\\u003c')));
+
 const route = 'canadian-fireball-distances/';
 const base = 'https://coolcode.ca/fireballledger/';
 const located = capture.records.filter(r => coordinates(r));

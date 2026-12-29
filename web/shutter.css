@@ -1,0 +1,140 @@
+#shutter {
+  --peach:#ffc48b;
+  --ice:#acf2ef;
+  margin:clamp(.65rem,2.6vw,2.5rem) auto 0;
+  background:linear-gradient(135deg,#151d39,#1e1c3c);
+  border:1px solid #52486f;
+  border-radius:17px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);
+  grid-template-areas:"info finder" "actions finder" "foot foot";
+  column-gap:clamp(20px,3vw,55px);
+  row-gap:1rem;
+  padding:clamp(16px,2.6vw,42px);
+  font-variant-numeric:tabular-nums;
+}
+#shutter p{margin:0}
+.shutter-info{grid-area:info;align-self:end}
+.shutter-row,.shutter-foot,#ledger-jumps,#shutter-control div {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:.5rem;
+  flex-wrap:wrap;
+}
+.shutter-row{font:750 clamp(.72rem,1.05vw,.9rem)/1.5 ui-monospace,monospace;color:var(--peach)}
+.shutter-row p{text-transform:uppercase;letter-spacing:.045em}
+#shutter-date::before{content:"· "}
+.shutter-row a,.shutter-foot a,#ledger-jumps a{color:var(--ice)}
+#shutter-title {
+  margin:.8rem 0 .6rem;
+  text-wrap:balance;
+  line-height:1.03;
+  letter-spacing:-.035em;
+  font-size:clamp(2.4rem,4.35vw,4.3rem);
+  color:#fff8ea;
+}
+#shutter-title:focus{outline:none}
+#shutter-caption{font-size:clamp(1rem,1.55vw,1.32rem);line-height:1.38;color:#e7e3f3;max-width:44ch}
+.shutter-finder {
+  grid-area:finder;
+  position:relative;
+  align-self:center;
+  background:#170f33 url('./viewfinder.svg') center/cover no-repeat;
+  border:1px solid #806285;
+  border-radius:12px;
+  overflow:hidden;
+}
+.shutter-finder svg{display:block;width:100%}
+#shutter-time{
+  position:absolute;right:6%;bottom:9%;
+  font:bold clamp(.83rem,1.45vw,1.35rem)/1 ui-monospace,monospace;
+  letter-spacing:.01em;color:#fff3bd;
+  padding:5px 8px;border-radius:4px;background:#120f33c4;
+}
+.shutter-actions{grid-area:actions;align-self:start}
+#shutter-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,12px)}
+#shutter button {
+  min-height:44px;
+  border:1px solid #8b84aa;
+  color:#fff;
+  font-size:clamp(.83rem,1.15vw,1rem);
+  line-height:1.15;
+  padding:.47rem .48rem;
+  background:#242842;
+  border-radius:8px;
+}
+#shutter-picks button {
+  color:#1a1830;
+  background:var(--peach);
+  border-color:var(--peach);
+  box-shadow:0 3px 0 #b56a56;
+  font-size:clamp(.92rem,1.64vw,1.48rem);
+  font-weight:800;
+  padding:.8rem .1rem;
+}
+#shutter-picks button:nth-child(2){background:var(--ice);border-color:var(--ice);box-shadow:0 3px 0 #4c969a}
+#shutter-picks button:nth-child(3){background:#dfccff;border-color:#dfccff;box-shadow:0 3px 0 #8e71b0}
+.shutter-buttons{display:flex;gap:7px;margin-top:1rem;justify-content:flex-start;flex-wrap:wrap}
+#shutter-next{margin-right:auto}
+#shutter button:hover{background:#fff7d6;color:#201948}
+#shutter button:active{transform:translateY(2px)}
+#shutter #shutter-inspect{color:var(--ice);background:none;border:0;text-decoration:underline;padding:0;text-underline-offset:4px}
+.shutter-foot {
+  align-items:baseline;
+  grid-area:foot;
+  border-top:1px solid #514968;
+  font-size:clamp(.84rem,1.1vw,1rem);
+}
+.shutter-foot details{flex:1;text-align:right}
+.shutter-foot details[open]{flex-basis:100%;text-align:left}
+.shutter-foot summary{cursor:pointer;font-weight:600;color:var(--ice);padding:.65rem 0}
+.shutter-foot select{max-width:31rem;font-size:1rem}
+.shutter-foot label,#shutter .shutter-foot p{margin:.5rem 0;max-width:79ch}
+#shutter-control{color:var(--peach)}
+#shutter-setting,#shutter-control label{font-size:clamp(.96rem,1.38vw,1.18rem);font-weight:700}
+#shutter-dial {
+  display:block;
+  height:44px;
+  min-height:44px;
+  accent-color:#ffab64;
+  cursor:ew-resize;
+  margin:-3px 0;
+  padding:0;
+  border:none;
+  background:transparent;
+}
+.shutter-limits{font-size:.8rem;line-height:1;font-weight:650;color:var(--ice)}
+#shutter #shutter-note,#shutter-message{margin-top:.7rem;font-size:clamp(.83rem,1.16vw,1.06rem);color:#dedbed;line-height:1.35;overflow-wrap:anywhere}
+#shutter-message:empty{display:none}
+#ledger-jumps{padding:.95rem 0;justify-content:flex-start;gap:clamp(.8rem,3vw,3rem);font-size:clamp(.86rem,1.2vw,1rem);font-weight:650}
+#shutter a:hover,#ledger-jumps a:hover{color:var(--accent)}
+#ledger-title{font-size:2.7rem;margin-top:1.5rem}
+@media(max-width:805px) {
+  #shutter {
+    grid-template-areas:"info" "finder" "actions" "foot";
+    grid-template-columns:minmax(0,1fr);
+    padding:clamp(12px,3.5vw,24px);
+    row-gap:clamp(10px,3vw,18px);
+    max-width:620px;
+  }
+  #shutter-title{margin:.45rem 0;font-size:clamp(2rem,7.8vw,3rem)}
+  #shutter-caption{font-size:clamp(.95rem,3.6vw,1.15rem)}
+  #shutter-picks button{font-size:clamp(.95rem,4vw,1.15rem)}
+  .shutter-buttons{margin-top:.75rem}
+  .shutter-row{font-size:clamp(.75rem,2.8vw,.91rem)}
+}
+@media(max-width:470px) {
+  #shutter{margin-inline:calc(9px - max(20px,5vw))}
+  .shutter-foot{font-size:.78rem}
+  #shutter button{font-size:.8rem;padding:.45rem .39rem}
+  #shutter-picks button{padding:.7rem 0;font-size:clamp(.94rem,4.1vw,1.13rem)}
+  .shutter-buttons{gap:4px}
+  #shutter #shutter-inspect{font-size:.78rem}
+  #shutter-dial{margin:-5px 0}
+  #shutter #shutter-note{margin-top:.5rem}
+  #ledger-jumps{justify-content:space-between;gap:.5rem;font-size:.77rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Retain the table headings above a bookmarked ledger row. */
+#rows{scroll-margin-top:10rem}

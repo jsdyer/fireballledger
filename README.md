@@ -3,9 +3,18 @@
 Explore the NASA/JPL CNEOS catalogue of reported fireballs, with a world map, date and energy filters, yearly counts, original source values, exports and retained catalogue comparisons. The public page works from saved data. It makes no browser requests to the JPL API and needs no API key.
 
 <!-- coolcode:guide -->
+Try **Catch a fireball**. Pick the distance a fireball would cover during one exposure, then move the shutter-speed slider. **See report** opens the original entry velocity components. The estimate assumes a steady speed. The apparent length of a streak in a photo also depends on your viewpoint and lens.
 Compare two fireballs at 38 km. One flashed above Manitoba and one above southern Africa. Their estimated impact energies differ by about 30 times. Switch to **Energy in light** to see why the ratio changes. Choose another height and follow either event to its original fields.
 Use **Find fireballs near a place** to rank recorded positions within a radius of your city or coordinates. Start with **At least 1 kt**, then select a map point or an event time in the table to inspect its source values. Change the dates or energy threshold freely; the presets are optional. Events without reported coordinates remain in the ledger but are omitted from the map. **Save capture JSON** keeps the entire selected capture and its changes; **Export filtered CSV** saves only the current results. The capture date is when the catalogue was retrieved, not when the fireball occurred. The first capture is a baseline; later weekly captures show revisions to same-time records and records newly appearing or no longer present. A changed event time can appear as both an addition and an absence because the source provides no immutable event identifier.
 <!-- /coolcode:guide -->
+
+## Catch a fireball
+
+[Try the January 30 puzzle](https://coolcode.ca/fireballledger/#shutter=2026-01-30&view=play) or [open the slider](https://coolcode.ca/fireballledger/#shutter=2026-01-30&view=answer). The event at 10:25:37 UTC has entry velocity components of −2.1, 68.8 and 17.7 km/s in the December 28, 2026 capture. The square root of the sum of their squares rounds to **71.1 km/s**. At that constant speed a fireball would travel 71,100 ÷ 60 = **1,185 metres** in 1/60 s. The distance is illustrative. Actual speed can change and a sensor report does not establish a visible exposure from any particular place.
+
+**Next fireball** moves through qualifying reports by decreasing speed. **More fireballs & math** offers a full picker by UTC timestamp. Choose a different dated capture to play from its records. Only reports with unique timestamps and three usable [entry velocity components](https://cneos.jpl.nasa.gov/fireballs/) enter the game. The speed must be positive and match any saved `vel` value at one decimal place. The December 28 capture gives 352 rounds. Eleven other reports with velocity components failed the speed cross-check. All reports remain in the archive.
+
+Edit `featured`, `shutters` and `opening` in `web/exposure.mjs` to change the initial UTC event or exposure presets. Rebuild as below. The build embeds the newest capture's playable times and computed speeds so the visitor can answer before the map loads. If that capture has no qualifying reports the normal archive remains available. A shared link carries the event time, view and optional shutter denominator. It opens the latest capture, falling back to a playable question if the event disappears. The January 30 shorthand points to the specific 10:25:37 UTC report.
 
 ## Match the height of peak brightness
 

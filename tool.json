@@ -1,14 +1,17 @@
 {
   "id": "fireballledger",
   "title": "Fireball Ledger",
-  "description": "Find recorded fireballs near a Canadian city or your coordinates, compare source energies and inspect changes between NASA/JPL catalogue captures.",
+  "description": "Try a fireball shutter-speed challenge, find reports near you and compare energies across NASA/JPL catalogue captures.",
   "category": "field-kit",
   "tags": [
     "astronomy",
     "fireballs",
     "meteors",
     "history",
-    "space"
+    "space",
+    "shutter speed",
+    "meteor photography",
+    "fireball quiz"
   ],
   "icon": "history",
   "url": "/fireballledger/",
