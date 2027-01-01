@@ -64,3 +64,11 @@ export function fromLink(deck, hash) {
   const n = Number(query.get('speed'));
   return {shot, answered, denominator:answered && shutters.includes(n) ? n : shot && opening(shot)};
 }
+
+// An illustrative luminous interval lasting one exposure, starting three
+// quarters of the way through A. A long pause can hide all the rest.
+export function splitExposure(kmps, denominator, gapMs) {
+  const distance = metres(kmps, denominator);
+  const missed = Math.min(.75, gapMs * denominator / 1000);
+  return {first:distance / 4, gap:distance * missed, second:distance * (.75 - missed), missed};
+}

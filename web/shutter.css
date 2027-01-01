@@ -138,3 +138,16 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* Retain the table headings above a bookmarked ledger row. */
 #rows{scroll-margin-top:10rem}
+#shutter-pair {min-width:0}
+#shutter-pair[open] {max-width:100%}
+#shutter-pair label {display:block;font-weight:650;color:var(--ice)}
+#shutter-gap {display:block;width:min(100%,38rem);height:44px;padding:0;margin:0;accent-color:var(--peach);cursor:ew-resize}
+#shutter-strip,#shutter-parts {display:grid;width:min(100%,38rem)}
+#shutter-strip {height:15px;border-radius:3px;overflow:hidden}
+#shutter-strip span:first-child {background:var(--peach)}
+#shutter-strip span:nth-child(2) {background:repeating-linear-gradient(130deg,#514968 0 4px,#1a1937 4px 8px)}
+#shutter-strip span:last-child {background:var(--ice)}
+#shutter-parts {grid-template-columns:repeat(3,1fr);text-align:center;margin:.6rem 0}
+#shutter-parts b {display:block}
+#shutter-parts span:first-child {text-align:left;color:var(--peach)}
+#shutter-parts span:last-child {text-align:right;color:var(--ice)}

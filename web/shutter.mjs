@@ -1,4 +1,4 @@
-import {shots, shutters, opening, choices, metres, fromLink, link} from './exposure.mjs';
+import {shots, shutters, opening, choices, metres, splitExposure, fromLink, link} from './exposure.mjs';
 
 const el = id => document.getElementById('shutter-' + id);
 const fmt = n => n.toLocaleString('en-CA', {maximumFractionDigits:1});
@@ -23,7 +23,25 @@ export function mountShutter(onInspect) {
     el('copy').textContent = 'Copy link';
   }
 
+  function compareFrames() {
+    const ms = el('gap').valueAsNumber;
+    const {first, gap, second, missed} = splitExposure(shot.kmps, denominator, ms);
+    el('delay').textContent = fmt(ms) + ' ms';
+    el('gap').setAttribute('aria-valuetext', fmt(ms) + ' milliseconds');
+    el('strip').style.gridTemplateColumns = '25% ' + (missed * 100) + '% 1fr';
+    el('first').textContent = fmt(first) + ' m';
+    el('missed').textContent = fmt(gap) + ' m';
+    el('second').textContent = fmt(second) + ' m';
+    const timing = 'At ' + time(denominator) + ', ';
+    el('interpret').textContent = timing + (second === 0
+      ? 'the glow ends before frame B can record it. Shorten the delay to recover the second segment.'
+      : gap === 0 ? 'the shutter opens again immediately. Both frames catch part of one streak.'
+      : 'both frames catch part of the streak. The striped gap is the part neither photo records.');
+  }
+  el('gap').oninput = compareFrames;
+
   function expose(guess) {
+    if (answered) compareFrames();
     const distance = Math.round(metres(shot.kmps, denominator));
     const at = fmt(shot.kmps) + ' km/s';
     const verdict = guess == null ? '' : guess === distance ? 'Correct! ' : 'You picked ' + fmt(guess) + ' m. ';
@@ -52,6 +70,11 @@ export function mountShutter(onInspect) {
     selector.value = shot.date;
     picks.hidden = !shot || answered;
     el('control').hidden = el('note').hidden = el('again').hidden = !answered;
+    el('pair').hidden = !answered;
+    if (!answered) {
+      el('pair').open = false;
+      el('gap').value = 0;
+    }
     el('next').hidden = deck.length < 2;
     el('next').parentElement.hidden = false;
     if (!answered) {

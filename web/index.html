@@ -64,6 +64,21 @@
     </div>
     <div class="shutter-foot">
       <button type="button" id="shutter-inspect" disabled>See report ↓</button>
+      <details id="shutter-pair" hidden>
+        <summary>Can one streak span two photos?</summary>
+        <p>Imagine a meteor lighting up three quarters of the way through frame A and glowing for one exposure length. Drag the delay between shots to see how far it travels while the shutter is closed.</p>
+        <label for="shutter-gap">Delay between frames · <span id="shutter-delay"></span></label>
+        <input id="shutter-gap" type="range" min="0" max="25" value="0" step="0.1">
+        <div id="shutter-strip" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div id="shutter-parts" aria-live="polite" aria-atomic="true">
+          <span>Frame A <b id="shutter-first"></b></span>
+          <span>Missed <b id="shutter-missed"></b></span>
+          <span>Frame B <b id="shutter-second"></b></span>
+        </div>
+        <p id="shutter-interpret"></p>
+        <p>Check the original photos in sequence, including the ones on either side. A filter can hide uncertain detections, and a detector may skip an aligned pair that looks like a satellite or aircraft. A line across two images alone cannot identify the object. <a href="https://skyandtelescope.org/astronomy-news/satellite-or-meteor-dissecting-light-trails-in-your-sky-photos/">Compare real trails in Sky &amp; Telescope</a></p>
+        <p>The bar shows estimated travel at the selected entry speed. The timing is hypothetical. Distances are rounded separately.</p>
+      </details>
       <details>
         <summary>More fireballs &amp; math</summary>
         <label for="shutter-select" id="shutter-label">Choose an event</label>

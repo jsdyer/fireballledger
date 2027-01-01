@@ -130,6 +130,13 @@ def main():
                     assert page.inner_text("#shutter-result")=="1,185 m in 1/60 s"
                     assert "Correct!" in page.inner_text("#shutter-caption")
                     fits("#shutter-control")
+                    page.click("#shutter-pair summary")
+                    assert page.inner_text("#shutter-second") == "888.8 m"
+                    page.locator("#shutter-gap").press("End")
+                    assert page.inner_text("#shutter-second") == "0 m"
+                    assert page.inner_text("#shutter-missed") == "888.8 m"
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    page.click("#shutter-pair summary")
                     page.locator("#shutter-dial").press("Home")
                     assert page.inner_text("#shutter-result")=="36 m in 1/2000 s"
                     page.locator("#shutter-dial").press("End")

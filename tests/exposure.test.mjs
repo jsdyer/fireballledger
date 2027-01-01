@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {featured, shutters, opening, speed, shots, metres, choices, link, fromLink} from '../web/exposure.mjs';
+import {featured, shutters, opening, speed, shots, metres, splitExposure, choices, link, fromLink} from '../web/exposure.mjs';
 
 const row = {date:featured, vel:'71.1', vx:'-2.1', vy:'68.8', vz:'17.7'};
 const second = {date:'2026-01-30 13:41:13', vx:'3',vy:'4',vz:'0'};
@@ -49,5 +49,15 @@ test('each retained playable event gets three choices, one correct result and a 
       assert.ok(options.includes(Math.round(metres(shot.kmps,opening(shot)))));
       assert.equal(fromLink(deck,link(shot,false)).shot,shot);
     }
+  }
+});
+
+test('a single glow can cross both exposures or end while the shutter is closed', () => {
+  assert.deepEqual(splitExposure(71.1, 60, 0), {first:296.25, gap:0, second:888.75, missed:0});
+  assert.deepEqual(splitExposure(71.1, 60, 12.5), {first:296.25, gap:888.75, second:0, missed:.75});
+  for (const n of shutters) for (const ms of [0,.1,1,5,12.5,25]) {
+    const {first, gap, second} = splitExposure(71.1,n,ms);
+    assert.ok(Math.abs(first + gap + second - metres(71.1,n)) < 1e-9);
+    assert.ok(first > 0 && gap >= 0 && second >= 0);
   }
 });
